@@ -1,0 +1,12 @@
+# Backend
+zeitlos-backend/node_modules
+zeitlos-backend/.env
+
+# Frontend
+zeitlos-frontend/node_modules
+zeitlos-frontend/.env
+zeitlos-frontend/dist
+
+# OS
+.DS_Store
+Thumbs.db

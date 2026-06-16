@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#F8F7F4] text-[#111111] font-sans antialiased overflow-x-hidden selection:bg-[#111111] selection:text-[#FFFFFF];
+    cursor: none; /* Custom modern cursor overlay */
+  }
+
+  /* Thin premium scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F8F7F4;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #111111;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #D4AF37;
+  }
+}
+
+/* Custom modern cursor ring (dark themed for light backgrounds) */
+.custom-cursor {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(17, 17, 17, 0.35);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+  mix-blend-mode: normal;
+}
+
+.custom-cursor-inner {
+  width: 4px;
+  height: 4px;
+  background-color: #111111;
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Hover cursor overrides */
+.cursor-hover-active .custom-cursor {
+  width: 48px;
+  height: 48px;
+  background-color: rgba(17, 17, 17, 0.05);
+  border-color: #111111;
+}
+
+/* Global mouse spotlight glows */
+.spotlight-container {
+  position: relative;
+}
+
+.spotlight-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    500px circle at var(--x, 0px) var(--y, 0px),
+    rgba(17, 17, 17, 0.025),
+    transparent 50%
+  );
+  z-index: 1;
+}
+
+/* Brand Text Styles */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #111111 0%, #D4AF37 50%, #111111 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.magazine-dropcap::first-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem;
+  line-height: 3.8rem;
+  padding-top: 4px;
+  padding-right: 6px;
+  float: left;
+  color: #111111;
+  font-weight: bold;
+}
+
+/* Card Zooming & Hover effects */
+.editorial-image-container {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+.zoom-image {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-image-container:hover .zoom-image {
+  transform: scale(1.05);
+}
+
+/* Clean hide pointers */
+a, button, select, input, textarea, [role="button"] {
+  cursor: none !important;
+}
+
+/* Carousel and lookbook containers */
+.horizontal-runway-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.horizontal-runway-container::-webkit-scrollbar {
+  display: none;
+}
+
+.runway-card {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+/* Ticker Animation for Hero Section */
+@keyframes ticker {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+
